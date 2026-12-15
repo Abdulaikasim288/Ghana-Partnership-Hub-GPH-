@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghana Partnership Hub | UENR - SDG 17</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#eef3ee;color:#222}
+/* ===== LOGIN GATE ===== */
+#loginGate{position:fixed;inset:0;background:linear-gradient(135deg,#0b5e2a 0%,#0a3d1c 60%,#f2b705 130%);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.loginBox{background:#fff;width:100%;max-width:420px;border-radius:20px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.loginBox img{width:90px;height:90px;border-radius:50%;object-fit:contain;background:#f4f4f4;padding:6px;border:3px solid #0b5e2a}
+.loginBox h1{font-size:22px;color:#0b5e2a;margin:12px 0 4px}
+.loginBox p{font-size:13px;color:#666;line-height:1.5}
+.loginBox input{width:100%;padding:13px;border:1.5px solid #ddd;border-radius:10px;margin:8px 0;font-size:15px}
+.loginBox input:focus{border-color:#0b5e2a;outline:none}
+.btn{width:100%;background:#0b5e2a;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
+.btn:hover{background:#084d22}
+.btn-yellow{background:#f2b705;color:#222}
+.small{font-size:12px;color:#888;margin-top:12px}
+.error{color:red;font-size:13px;display:none;margin-top:6px}
+/* ===== MAIN APP ===== */
+header{background:#0b5e2a;color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.header-left{display:flex;align-items:center;gap:12px}
+header img{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:contain;padding:3px}
+header h1{font-size:18px;line-height:1.2}
+header p{font-size:12px;opacity:.9}
+.userBox{text-align:right;font-size:13px}
+.userBox button{background:#f2b705;border:none;padding:6px 12px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:4px}
+nav{background:#fff;display:flex;gap:6px;padding:10px 16px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.08);position:sticky;top:76px;z-index:9}
+nav button{border:1px solid #0b5e2a;background:#fff;color:#0b5e2a;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
+nav button.active,nav button:hover{background:#0b5e2a;color:#fff}
+.container{max-width:1100px;margin:auto;padding:18px}
+.card{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.hero{background:linear-gradient(135deg,#0b5e2a,#149a4a);color:#fff;border-radius:16px;padding:26px}
+.hero h2{font-size:28px;margin-bottom:8px}
+.hero p{line-height:1.6}
+.badge{display:inline-block;background:#f2b705;color:#222;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.mini{background:#f9fdf9;border:1px solid #e6f0e6;border-radius:12px;padding:16px}
+.mini h3{color:#0b5e2a;margin-bottom:6px}
+.mini p{font-size:14px;line-height:1.5}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin:7px 0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.gallery img{width:100%;height:170px;object-fit:cover;border-radius:10px}
+.tag{display:inline-block;background:#e8f5ec;color:#0b5e2a;padding:4px 10px;border-radius:20px;font-size:12px;margin:2px}
+footer{background:#0b5e2a;color:#fff;text-align:center;padding:16px;margin-top:10px}
+.hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
+.progress{height:10px;background:#eee;border-radius:10px;overflow:hidden;margin:8px 0}
+.progress div{height:100%;background:#0b5e2a}
+</style>
+</head>
+<body>
+
+<!-- LOGIN GATE - MUST LOGIN FIRST -->
+<div id="loginGate">
+  <div class="loginBox">
+    <img src="uenr-logo.png" alt="UENR" onerror="this.src='https://via.placeholder.com/90?text=UENR'">
+    <h1>Ghana Partnership Hub</h1>
+    <p><b>UENR • Group 17 • SDG 17</b><br>Partnerships for the Goals<br>Please log in with your email to continue</p>
+    <input id="loginName" placeholder="Your Full Name e.g. Kwame Mensah">
+    <input id="loginEmail" type="email" placeholder="Your Email e.g. kwame@gmail.com">
+    <input id="loginPass" type="password" placeholder="Create Password">
+    <p class="error" id="loginError">Please enter your name and a valid email.</p>
+    <button class="btn" onclick="doLogin()">🔐 Login to Continue</button>
+    <button class="btn btn-yellow" onclick="guestLogin()">Continue as Guest (Demo)</button>
+    <p class="small">By logging in, you agree to use this platform for genuine partnership purposes only.<br>Your email is kept private.</p>
+  </div>
+</div>
+
+<!-- MAIN APP - HIDDEN UNTIL LOGIN -->
+<div id="mainApp" class="hidden">
+<header>
+  <div class="header-left">
+    <img src="uenr-logo.png" alt="UENR" onerror="this.src='https://via.placeholder.com/60?text=UENR'">
+    <div><h1>Ghana Partnership Hub (GPH)</h1><p>UENR • Group 17 • SDG 17 - Partnerships for the Goals</p></div>
+  </div>
+  <div class="userBox">
+    <div>Welcome, <b id="welcomeName">User</b> 👋<br><span id="welcomeEmail" style="opacity:.8"></span></div>
+    <button onclick="doLogout()">Logout</button>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="show('home',this)">🏠 Home</button>
+  <button onclick="show('needs',this)">📌 Needs Board</button>
+  <button onclick="show('offers',this)">🎁 Offers Board</button>
+  <button onclick="show('partners',this)">🤝 Partners</button>
+  <button onclick="show('fieldwork',this)">📸 Our Fieldwork</button>
+  <button onclick="show('feedback',this)">💬 Feedback</button>
+  <button onclick="show('dashboard',this)">📊 Dashboard</button>
+</nav>
+
+<div class="container">
+<div id="home">
+  <div class="card hero"><span class="badge">SDG 17 • PARTNERSHIPS FOR THE GOALS</span><h2>Connecting Needs to Partners in Ghana</h2><p>No single organisation can achieve development alone. GPH connects schools, NGOs, businesses, universities and district assemblies.</p><br><button class="btn btn-yellow" style="width:auto;padding:11px 20px" onclick="show('needs',document.querySelectorAll('nav button')[1])">View Community Needs →</button></div>
+  <div class="grid">
+    <div class="card mini"><h3>🎯 Our Mission</h3><p>Make partnership opportunities visible, verifiable and easy to join for every community.</p></div>
+    <div class="card mini"><h3>🏫 Fieldwork School</h3><p>We visited a basic school and interviewed Headmistress <b>Madam Acquah</b> to understand real needs.</p></div>
+    <div class="card mini"><h3>⚡ How It Works</h3><p>1. School posts Need<br>2. Partner posts Offer<br>3. GPH matches them<br>4. Track progress together</p></div>
+  </div>
+  <div class="card"><h3>What is SDG 17?</h3><p style="line-height:1.7;margin-top:8px">SDG 17 calls for finance, technology, capacity building, trade, data and multi-stakeholder partnerships. In Ghana it means government, businesses, schools and communities working together.</p></div>
+</div>
+
+<div id="needs" class="hidden">
+  <div class="card"><h2>Needs Board</h2><p>Verified community needs.</p></div>
+  <div class="card"><span class="tag">Education</span> <span class="tag">Urgent</span><h3 style="margin:8px 0">Basic School - Learning Materials & Digital Skills</h3><p><b>Location:</b> Sunyani Area • <b>Posted by:</b> Madam Acquah (Headmistress)</p><p style="margin:10px 0;line-height:1.6">The school needs partnership support for teaching materials, basic computers / digital skills training, and improved learning environment.</p><p><b>Status:</b> Open for Partnership</p><br><button class="btn" style="width:auto" onclick="alert('Your interest has been sent to Madam Acquah!')">Offer Help</button></div>
+  <div class="card"><h3>+ Post a New Need</h3><input placeholder="School / Organisation Name"><input placeholder="What do you need?"><input placeholder="District / Town"><button class="btn" onclick="alert('Need submitted for verification!')">Submit Need</button></div>
+</div>
+
+<div id="offers" class="hidden">
+  <div class="card"><h2>Offers Board</h2></div>
+  <div class="grid">
+    <div class="card mini"><h3>UENR - Volunteers</h3><p>Student volunteers, digital skills training and research support.</p></div>
+    <div class="card mini"><h3>Local Business - Computers</h3><p>Refurbished computers, maintenance and ICT support.</p></div>
+    <div class="card mini"><h3>District Assembly</h3><p>Share approved priorities and coordinate verified partners.</p></div>
+  </div>
+  <div class="card"><h3>+ Post an Offer</h3><input placeholder="Your Organisation"><input placeholder="What can you offer?"><button class="btn" onclick="alert('Offer submitted!')">Submit Offer</button></div>
+</div>
+
+<div id="partners" class="hidden">
+  <div class="card"><h2>Verified Partners</h2></div>
+  <table class="card"><tr><th>Organisation</th><th>Type</th><th>Status</th></tr><tr><td>UENR</td><td>University</td><td>✅ Verified</td></tr><tr><td>Basic School - Madam Acquah</td><td>School</td><td>✅ Verified</td></tr><tr><td>Local Business</td><td>Business</td><td>⏳ Pending</td></tr><tr><td>District Assembly</td><td>Government</td><td>✅ Verified</td></tr></table>
+</div>
+
+<div id="fieldwork" class="hidden">
+  <div class="card"><h2>Our Fieldwork - Evidence</h2><p style="line-height:1.7;margin-top:8px"><b>Visit:</b> Basic School<br><b>Interviewee:</b> Madam Acquah (Headmistress)<br><b>Team:</b> Group 17, UENR<br><b>What we did:</b> Visited school, interviewed Madam Acquah, took photos and videos as evidence.</p><ul style="margin:10px 0 0 18px;line-height:1.7"><li>School needs external partnership support</li><li>Finding credible partners is difficult without a central platform</li><li>Communication is mostly face-to-face / phone</li><li>Verified platform like GPH would help</li></ul></div>
+  <div class="card"><h3>Photos from Our Visit</h3><div class="gallery"><img src="photo1.jpg"><img src="photo2.jpg"><img src="photo3.jpg"><img src="photo4.jpg"><img src="photo5.jpg"><img src="photo6.jpg"><img src="photo7.jpg"></div></div>
+</div>
+
+<div id="feedback" class="hidden">
+  <div class="card"><h2>Feedback</h2><input placeholder="Your Name (optional)"><select><option>Comment</option><option>Complaint</option><option>Suggestion</option></select><textarea rows="4" placeholder="Write feedback..."></textarea><button class="btn" onclick="alert('Thank you! Feedback recorded.')">Submit Feedback</button></div>
+</div>
+
+<div id="dashboard" class="hidden">
+  <div class="card"><h2>Project Dashboard</h2><p>Demo data for presentation.</p></div>
+  <div class="grid"><div class="card mini"><h3>12</h3><p>Verified Organisations</p></div><div class="card mini"><h3>8</h3><p>Active Needs</p></div><div class="card mini"><h3>6</h3><p>Partnerships Matched</p></div><div class="card mini"><h3>3</h3><p>Projects In Progress</p></div></div>
+  <div class="card"><h3>Demo Project: School Digital Skills</h3><p><b>Partners:</b> Basic School (Madam Acquah) + UENR + Local Business</p><p>Progress: 60%</p><div class="progress"><div style="width:60%"></div></div><p>✅ Need Posted → ✅ Partner Matched → ⏳ Computers Delivered → ⏳ Training Completed</p></div>
+</div>
+
+</div>
+<footer>© Group 17 • UENR • Ghana Partnership Hub • SDG 17</footer>
+</div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.container > div').forEach(d=>d.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function doLogin(){
+  let name=document.getElementById('loginName').value.trim();
+  let email=document.getElementById('loginEmail').value.trim();
+  let err=document.getElementById('loginError');
+  if(!name || !email || !email.includes('@') || !email.includes('.')){
+    err.style.display='block'; return;
+  }
+  localStorage.setItem('gph_user', JSON.stringify({name:name,email:email}));
+  enterApp(name,email);
+}
+function guestLogin(){
+  enterApp('Guest User','guest@demo.com');
+}
+function enterApp(name,email){
+  document.getElementById('loginGate').style.display='none';
+  document.getElementById('mainApp').classList.remove('hidden');
+  document.getElementById('welcomeName').innerText=name;
+  document.getElementById('welcomeEmail').innerText=email;
+}
+function doLogout(){
+  localStorage.removeItem('gph_user');
+  location.reload();
+}
+// Auto-login if already logged in before
+let saved = localStorage.getItem('gph_user');
+if(saved){
+  let u = JSON.parse(saved);
+  enterApp(u.name,u.email);
+}
+</script>
+</body>
+</html>
